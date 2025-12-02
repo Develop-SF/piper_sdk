@@ -2,8 +2,8 @@
 declare -A USB_PORTS 
 
 # USB_PORTS["3-1.3:1.0"]="can_arm:1000000"
-USB_PORTS["3-1.1:1.0"]="can_arm1:1000000"
-USB_PORTS["3-1.2:1.0"]="can_arm2:1000000"
+USB_PORTS["1-5.2:1.0"]="can_follower:1000000"
+USB_PORTS["1-5.1:1.0"]="can_leader:1000000"
 # USB_PORTS["3-1.5:1.0"]="can_arm1:1000000"
 
 # Whether to ignore CAN quantity check (default false)
@@ -61,11 +61,11 @@ else
 fi
 
 # Load the gs_usb module
-sudo modprobe gs_usb
-if [ $? -ne 0 ]; then
-    echo "[ERROR]: Unable to load gs_usb module."
-    exit 1
-fi
+# sudo modprobe gs_usb
+# if [ $? -ne 0 ]; then
+#     echo "[ERROR]: Unable to load gs_usb module."
+#     exit 1
+# fi
 
 SUCCESS_COUNT=0  # Number of CAN interfaces successfully processed
 FAILED_COUNT=0   # Expected number of interfaces that failed or were not processed
